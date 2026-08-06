@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Album - SnapSearch AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fafafa;
+    color: #1f2937;
+    text-align: center;
+}
+
+.container {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    width: 400px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #3b82f6;
+}
+
+form input[type="text"],
+form input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 1rem;
+    outline: none;
+}
+
+form input[type="file"] {
+    padding: 8px;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #3b82f6;
+    color: white;
+    transition: 0.3s ease-in-out;
+}
+
+form button:hover {
+    background: #2563eb;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(37,99,235,0.25);
+}
+
+a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    margin-top: 15px;
+}
+
+a:hover { text-decoration: underline; }
+
+.flashes {
+    list-style-type: none;
+    margin-bottom: 15px;
+    padding: 0;
+}
+
+.flashes li {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.flashes li.error { color: #ef4444; }
+.flashes li.success { color: #10b981; }
+.flashes li.info { color: #fbbf24; }
+
+@media (max-width: 500px) {
+    .container { width: 90%; padding: 30px 20px; }
+    h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Create Album</h1>
+
+   
+
+    <form action="{{ url_for('create_album_page') }}" method="POST" enctype="multipart/form-data">
+        <input type="text" name="album_name" placeholder="Enter album name" required>
+        <input type="file" name="images" multiple required>
+        <button type="submit">Create Album</button>
+    </form>
+
+    <a href="{{ url_for('homepage') }}">Back to Home</a>
+</div>
+
+</body>
+</html>

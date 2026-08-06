@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Album - SnapSearch AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fafafa;
+    color: #1f2937;
+    text-align: center;
+}
+
+.container {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    width: 350px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #3b82f6;
+}
+
+form input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 1rem;
+    outline: none;
+}
+
+form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #3b82f6;
+    color: white;
+    transition: 0.3s ease-in-out;
+}
+
+form input[type="submit"]:hover {
+    background: #2563eb;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(37,99,235,0.25);
+}
+
+.flashes {
+    list-style-type: none;
+    margin-bottom: 15px;
+    padding: 0;
+}
+
+.flashes li {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.flashes li.error { color: #ef4444; }
+.flashes li.success { color: #10b981; }
+.flashes li.info { color: #fbbf24; }
+
+p { margin-top: 10px; font-size: 0.9rem; }
+a { color: #3b82f6; text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+    .container { width: 90%; padding: 30px 20px; }
+    h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Join an Album</h1>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="text" name="album_code" placeholder="Enter Album Code" required>
+        <input type="submit" value="Join Album">
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album - SnapSearch AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+        }
+        h1, h2 {
+            margin-bottom: 20px;
+        }
+        .images img {
+            max-width: 200px;
+            max-height: 200px;
+            margin: 10px;
+            border: 2px solid #333;
+        }
+        .btn {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 10px 5px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        form input[type="text"] {
+            padding: 6px;
+            margin-right: 10px;
+        }
+        form button {
+            padding: 6px 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Album: {{ album.album_name }}</h1>
+    <p>Album Code: {{ album.album_code }}</p>
+
+    <a href="{{ url_for('download_album', album_id=album._id) }}" class="btn">⬇ Download All Images (ZIP)</a>
+    <a href="{{ url_for('homepage') }}" class="btn">⬅ Back to Homepage</a>
+
+    <div class="images" style="display: flex; flex-wrap: wrap; justify-content: center;">
+        {% for img in images %}
+            {% set filename = img['path'].rsplit('/', 1)[-1] %}
+            <div style="margin: 10px; text-align: center;">
+                <img src="{{ url_for('uploaded_file', album_id=album._id, filename=filename) }}" alt="Album Image"><br>
+                <a href="{{ url_for('uploaded_file', album_id=album._id, filename=filename) }}" download class="btn">Download</a>
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

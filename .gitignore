@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.env
+flask_session/
+.DS_Store
+*.pyc
+images/users/
+images/uploads/
