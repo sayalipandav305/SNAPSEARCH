@@ -209,7 +209,7 @@ Some older MySQL-based files are retained in the repository for reference and ar
 
 GitHub: https://github.com/sayalipandav305
 
-Portfolio: https://sayaliiportfolio.netlify.app/
+
 
 ---
 
