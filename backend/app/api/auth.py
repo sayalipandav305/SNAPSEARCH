@@ -1,6 +1,3 @@
-from datetime import datetime, timezone
-
-from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, status
 from pymongo.errors import DuplicateKeyError
 
@@ -10,7 +7,8 @@ from backend.app.core.security import (
     hash_password,
     verify_password
 )
-from backend.app.db.mongo import get_database
+from backend.app.models.user import UserDocument
+from backend.app.repositories.user_repository import UserRepository
 from backend.app.schemas.user import (
     UserRegister,
     UserLogin,
@@ -27,43 +25,43 @@ router = APIRouter()
     status_code=status.HTTP_201_CREATED
 )
 def register(data: UserRegister):
-    users = get_database()["users"]
+    repository = UserRepository()
 
-    document = {
-        "email": data.email,
-        "password_hash": hash_password(data.password),
-        "is_active": True,
-        "created_at": datetime.now(timezone.utc)
-    }
+    user = UserDocument(
+        email=data.email,
+        password_hash=hash_password(data.password)
+    )
 
     try:
-        result = users.insert_one(document)
+        user_id = repository.create(user)
     except DuplicateKeyError:
         raise HTTPException(
-            status_code=409,
+            status_code=status.HTTP_409_CONFLICT,
             detail="An account with this email already exists."
         )
 
     return UserResponse(
-        id=str(result.inserted_id),
-        email=data.email,
-        is_active=True
+        id=str(user_id),
+        email=user.email,
+        is_active=user.is_active
     )
 
 
 @router.post("/login", response_model=TokenResponse)
 def login(data: UserLogin):
-    user = get_database()["users"].find_one({
-        "email": data.email,
-        "is_active": True
-    })
+    repository = UserRepository()
+    user = repository.find_by_email(data.email)
 
-    if not user or not verify_password(
-        data.password,
-        user["password_hash"]
+    if (
+        not user
+        or not user.get("is_active", False)
+        or not verify_password(
+            data.password,
+            user["password_hash"]
+        )
     ):
         raise HTTPException(
-            status_code=401,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password."
         )
 

@@ -2,11 +2,14 @@ import jwt
 
 from bson import ObjectId
 from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.security import (
+    HTTPAuthorizationCredentials,
+    HTTPBearer
+)
 from jwt.exceptions import InvalidTokenError
 
 from backend.app.core.config import settings
-from backend.app.db.mongo import get_database
+from backend.app.repositories.user_repository import UserRepository
 
 bearer_scheme = HTTPBearer()
 
@@ -35,10 +38,7 @@ def get_current_user(
     except InvalidTokenError:
         raise unauthorized
 
-    user = get_database()["users"].find_one({
-        "_id": ObjectId(user_id),
-        "is_active": True
-    })
+    user = UserRepository().find_active_by_id(ObjectId(user_id))
 
     if not user:
         raise unauthorized

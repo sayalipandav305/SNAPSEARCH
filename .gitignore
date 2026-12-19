@@ -6,3 +6,10 @@ flask_session/
 *.pyc
 images/users/
 images/uploads/
+
+
+# Runtime uploaded images and generated storage
+storage/
+
+# Local editor settings
+.vscode/

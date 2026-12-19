@@ -7,3 +7,4 @@ PyJWT
 pytest
 httpx
 python-multipart
+Pillow==11.1.0
