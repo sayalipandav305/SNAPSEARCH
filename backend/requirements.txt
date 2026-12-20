@@ -8,3 +8,5 @@ pytest
 httpx
 python-multipart
 Pillow==11.1.0
+qdrant-client
+google-auth

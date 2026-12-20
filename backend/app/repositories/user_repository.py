@@ -29,3 +29,16 @@ class UserRepository:
             "_id": user_id,
             "is_active": True
         })
+
+    def find_by_google_id(self, google_id: str) -> dict | None:
+        return self.collection.find_one({
+            "google_id": google_id
+        })
+
+    def create_google_user(self, email: str, google_id: str) -> ObjectId:
+        user = UserDocument(
+            email=email,
+            google_id=google_id,
+            password_hash=None
+        )
+        return self.create(user)

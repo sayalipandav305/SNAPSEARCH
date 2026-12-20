@@ -148,3 +148,33 @@ def initialize_indexes() -> None:
         ],
         name="idx_processing_jobs_lease",
     )
+
+    # Face embeddings
+    create_index_if_missing(
+        db.face_embeddings,
+        [("image_id", ASCENDING)],
+        name="idx_face_embeddings_image",
+    )
+
+    create_index_if_missing(
+        db.face_embeddings,
+        [("face_detection_id", ASCENDING)],
+        unique=True,
+        name="uq_face_embedding_detection",
+    )
+
+    create_index_if_missing(
+        db.face_embeddings,
+        [("vector_id", ASCENDING)],
+        unique=True,
+        name="uq_face_embedding_vector",
+    )
+
+
+    create_index_if_missing(
+        db.users,
+        [("google_id", ASCENDING)],
+        unique=True,
+        sparse=True,
+        name="uq_users_google_id",
+    )

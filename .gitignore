@@ -13,3 +13,6 @@ storage/
 
 # Local editor settings
 .vscode/
+# Local environment variables and secrets
+.env.*
+!.env.example

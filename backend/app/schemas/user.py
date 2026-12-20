@@ -36,3 +36,12 @@ class UserResponse(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class GoogleAuthRequest(BaseModel):
+    id_token: str = Field(min_length=1)
+
+
+class GoogleAuthResponse(TokenResponse):
+    is_new_user: bool
+    email: str

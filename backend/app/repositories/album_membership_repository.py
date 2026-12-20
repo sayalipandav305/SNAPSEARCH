@@ -33,6 +33,18 @@ class AlbumMembershipRepository:
             "user_id": user_id
         })
 
+
+    def list_album_ids_by_user(self, user_id: ObjectId) -> list[ObjectId]:
+        memberships = self.collection.find(
+            {"user_id": user_id},
+            {"album_id": 1},
+        )
+
+        return [
+            membership["album_id"]
+            for membership in memberships
+        ]
+
     def is_member(
         self,
         album_id: ObjectId,
